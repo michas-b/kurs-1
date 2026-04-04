@@ -1,14 +1,14 @@
 public class Employee {
     private String fullName;
     private int department;
-    private int selary;
+    private int salary;
     private int id;
     private static int countId = 1;
 
     public Employee(String fullName, int dep, int slr) {
         this.fullName = fullName;
         this.department = dep;
-        this.selary = slr;
+        this.salary = slr;
         this.id = countId;
         countId += 1;
     }
@@ -21,12 +21,12 @@ public class Employee {
         this.department = dep;
     }
 
-    public int getSelary() {
-        return this.selary;
+    public int getSalary() {
+        return this.salary;
     }
 
-    public void setSelary(int selary) {
-        this.selary = selary;
+    public void setSalary(int salary) {
+        this.salary = salary;
     }
 
     public boolean equalsContract(Employee person) {
@@ -37,15 +37,20 @@ public class Employee {
         if (person == null || getClass() != person.getClass()) {
             return false;
         }
-        return person.getSelary() == this.getSelary();
+        return person.getSalary() == this.getSalary();
     }
 
     @Override
     public String toString() {
-        return "Табельный номер: " + this.id + " ФИО: " + this.fullName + " Отдел: " + this.department + " Зарплата: " + this.selary;
+        return "Табельный номер: " + this.id + " ФИО: " + this.fullName + " Отдел: " + this.department + " Зарплата: " + this.salary;
     }
 
     public void printShortInfo() {
-        System.out.println("ФИО: " + this.fullName + " Зарплата: " + this.selary);
+        System.out.println("ФИО: " + this.fullName + " Зарплата: " + this.salary);
     }
+
+    public int getId(){
+       return this.id;
+    }
+
 }
