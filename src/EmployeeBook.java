@@ -1,6 +1,7 @@
 public class EmployeeBook {
     Employee[] employees = new Employee[10];
 
+    /*
     public void setEmployees(Employee employee) {
         if (this.employees.length > 0) {
             this.employees[this.employees.length - 1] = employee;
@@ -8,7 +9,7 @@ public class EmployeeBook {
             this.employees[0] = employee;
         }
     }
-
+    */
     public void getAllEployees() {
         for (Employee employee : this.employees) {
             if (employee != null) {
@@ -27,7 +28,7 @@ public class EmployeeBook {
                 summSelary += employee.getSalary();
                 countEmployee++;
             } else {
-                break;
+                return 0;
             }
         }
         return summSelary / countEmployee;
@@ -39,15 +40,15 @@ public class EmployeeBook {
                 if (employee != null) {
                     switch (taxScheme) {
                         case "PROPORTIONAL":
-                            System.out.println(employee.toString() + " Налог: " + (int)(employee.getSalary() * 0.13));
+                            System.out.println(employee.toString() + " Налог: " + (int) (employee.getSalary() * 0.13));
                             break;
                         case "PROGRESSIVE":
                             if (employee.getSalary() < 150) {
-                                System.out.println(employee.toString() + " Налог: " + (int)(employee.getSalary() * 0.13));
+                                System.out.println(employee.toString() + " Налог: " + (int) (employee.getSalary() * 0.13));
                             } else if (employee.getSalary() >= 150 && employee.getSalary() < 350) {
-                                System.out.println(employee.toString() + " Налог: " + (int)(employee.getSalary() * 0.17));
+                                System.out.println(employee.toString() + " Налог: " + (int) (employee.getSalary() * 0.17));
                             } else {
-                                System.out.println(employee.toString() + " Налог: " + (int)(employee.getSalary() * 0.21));
+                                System.out.println(employee.toString() + " Налог: " + (int) (employee.getSalary() * 0.21));
                             }
                             break;
                     }
@@ -67,8 +68,6 @@ public class EmployeeBook {
                 } else {
                     continue;
                 }
-            } else {
-                break;
             }
         }
 
@@ -76,9 +75,11 @@ public class EmployeeBook {
 
     public void firstLargeSalaryEmployeeDepartment(int department, int salary) {
         for (int i = 0; i < this.employees.length; i++) {
-            if (this.employees[i].getDepartment() == department && this.employees[i].getSalary() > salary) {
-                this.employees[i].printShortInfo();
-                break;
+            if (this.employees[i] != null) {
+                if (this.employees[i].getDepartment() == department && this.employees[i].getSalary() > salary) {
+                    this.employees[i].printShortInfo();
+                    break;
+                }
             }
         }
     }
@@ -87,9 +88,11 @@ public class EmployeeBook {
         int eN = 0;
         while (eN <= employeeNumber) {
             if (eN < this.employees.length) {
-                if (wage > this.employees[eN].getSalary()) {
-                    System.out.println(this.employees[eN].getId());
-                    break;
+                if (this.employees[eN] != null) {
+                    if (wage > this.employees[eN].getSalary()) {
+                        System.out.println(this.employees[eN].getId());
+                        break;
+                    }
                 }
                 eN++;
             }
@@ -98,8 +101,10 @@ public class EmployeeBook {
 
     public boolean availabilityEmployee(Employee person) {
         for (Employee employee : this.employees) {
-            if (employee.equals(person)) {
-                return true;
+            if(employee != null) {
+                if (employee.equals(person)) {
+                    return true;
+                }
             }
         }
         return false;
@@ -117,8 +122,10 @@ public class EmployeeBook {
 
     public Employee getEmployee(int idEmployee) {
         for (Employee employee : this.employees) {
-            if (employee.getId() == idEmployee) {
-                return employee;
+            if (employee != null) {
+                if (employee.getId() > 0 && employee.getId() == idEmployee) {
+                    return employee;
+                }
             }
         }
         return null;

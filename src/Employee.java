@@ -14,7 +14,11 @@ public class Employee {
     }
 
     public int getDepartment() {
-        return this.department;
+        if (this.department > 0) {
+            return this.department;
+        } else {
+            return -1;
+        }
     }
 
     public void setDepartment(int dep) {
@@ -22,7 +26,11 @@ public class Employee {
     }
 
     public int getSalary() {
-        return this.salary;
+        if(this.salary>0) {
+            return this.salary;
+        } else {
+            return -1;
+        }
     }
 
     public void setSalary(int salary) {
@@ -30,7 +38,7 @@ public class Employee {
     }
 
     public boolean equalsContract(Employee person) {
-        if(this == person){
+        if (this == person) {
             return true;
         }
 
@@ -42,15 +50,25 @@ public class Employee {
 
     @Override
     public String toString() {
-        return "Табельный номер: " + this.id + " ФИО: " + this.fullName + " Отдел: " + this.department + " Зарплата: " + this.salary;
+        if(this != null) {
+            return "Табельный номер: " + this.id + " ФИО: " + this.fullName + " Отдел: " + this.department + " Зарплата: " + this.salary;
+        } else {
+            return "Табельный номер:  ФИО:  Отдел: Зарплата: ";
+        }
     }
 
     public void printShortInfo() {
-        System.out.println("ФИО: " + this.fullName + " Зарплата: " + this.salary);
+        if(this.fullName != null) {
+            System.out.println("ФИО: " + this.fullName + " Зарплата: " + this.salary);
+        }
     }
 
-    public int getId(){
-       return this.id;
+    public int getId() {
+        if (this.id > 0) {
+            return this.id;
+        } else {
+            return -1;
+        }
     }
 
 }
