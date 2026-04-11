@@ -63,10 +63,10 @@ public class EmployeeBook {
     public void salaryIndexation(int department, double percentSalaryIndex) {
         for (Employee employee : this.employees) {
             if (employee != null) {
-                if (employee.getDepartment() == department) {
-                    employee.setSalary((int) (employee.getSalary() + ((employee.getSalary() / 100.0) * percentSalaryIndex)));
-                } else {
+                if (employee.getDepartment() != department) {
                     continue;
+                } else {
+                    employee.setSalary((int) (employee.getSalary() + ((employee.getSalary() / 100.0) * percentSalaryIndex)));
                 }
             }
         }

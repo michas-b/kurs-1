@@ -34,8 +34,38 @@ public class Main {
         System.out.println(" ");
         System.out.println("bookNull.availabilityEmployee(manager) = " + bookNull.availabilityEmployee(manager));
         System.out.println(" ");
+        System.out.println("bookNull.getEmployee(3) = " + bookNull.getEmployee(3));
+        System.out.println("---===---");
 
+        EmployeeBook bookPersonalMid = new EmployeeBook();
+        System.out.println("bookPersonalMid.addEmployeeToBook(genDir) = " + bookPersonalMid.addEmployeeToBook(genDir));
+        System.out.println("bookPersonalMid.addEmployeeToBook(zamDir) = " + bookPersonalMid.addEmployeeToBook(zamDir));
+        System.out.println("bookPersonalMid.addEmployeeToBook(finDir) = " + bookPersonalMid.addEmployeeToBook(finDir));
+        System.out.println("bookPersonalMid.addEmployeeToBook(sysAdmin) = " + bookPersonalMid.addEmployeeToBook(sysAdmin));
+        System.out.println(" ");
+        bookPersonalMid.getAllEployees();
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.averageSalary() = " + bookPersonalMid.averageSalary());
+        System.out.println("Tax PROGRESSIVE");
+        bookPersonalMid.taxEployees("PROGRESSIVE");
+        System.out.println("Tax PROPORTIONAL");
+        bookPersonalMid.taxEployees("PROPORTIONAL");
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.salaryIndexation(3,10) ");
+        bookPersonalMid.salaryIndexation(3,10.0);
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.firstLargeSalaryEmployeeDepartment(4,200)");
+        bookPersonalMid.firstLargeSalaryEmployeeDepartment(4,200);
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.firstSmallSalaryEmployeeNumber(200,8)");
+        bookPersonalMid.firstSmallSalaryEmployeeNumber(200,8);
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.availabilityEmployee(manager) = " + bookPersonalMid.availabilityEmployee(manager));
+        System.out.println(" ");
+        System.out.println("bookPersonalMid.getEmployee(3) = " + bookPersonalMid.getEmployee(3));
+        System.out.println(" ");
 
+        System.out.println("---===---");
         EmployeeBook bookPersonal = new EmployeeBook();
         System.out.println("bookPersonal.addEmployeeToBook(genDir) = " + bookPersonal.addEmployeeToBook(genDir));
         System.out.println("bookPersonal.addEmployeeToBook(zamDir) = " + bookPersonal.addEmployeeToBook(zamDir));
@@ -67,6 +97,8 @@ public class Main {
         bookPersonal.firstSmallSalaryEmployeeNumber(200,8);
         System.out.println(" ");
         System.out.println("bookPersonal.availabilityEmployee(manager) = " + bookPersonal.availabilityEmployee(manager));
+        System.out.println(" ");
+        System.out.println("bookPersonal.getEmployee(3) = " + bookPersonal.getEmployee(3));
         System.out.println(" ");
 
     }

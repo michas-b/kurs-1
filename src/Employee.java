@@ -13,6 +13,15 @@ public class Employee {
         countId += 1;
     }
 
+    public String getFullName(){
+        if(this.fullName != null){
+            return this.fullName;
+        }
+        else {
+            return null;
+        }
+    }
+
     public int getDepartment() {
         if (this.department > 0) {
             return this.department;
@@ -37,11 +46,10 @@ public class Employee {
         this.salary = salary;
     }
 
-    public boolean equalsContract(Employee person) {
+    public boolean equals(Employee person) {
         if (this == person) {
             return true;
         }
-
         if (person == null || getClass() != person.getClass()) {
             return false;
         }
